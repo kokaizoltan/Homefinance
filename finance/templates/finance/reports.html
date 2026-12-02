@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load finance_extras %}
+{% load l10n %}
 
 {% block title %}Kimutatások{% endblock %}
 
@@ -22,7 +23,7 @@
                     <label for="reportYear" class="form-label small mb-1">Év</label>
                     <select id="reportYear" name="year" class="form-select form-select-sm">
                         {% for value in years %}
-                            <option value="{{ value }}" {% if value == year %}selected{% endif %}>{{ value }}</option>
+                            <option value="{{ value|unlocalize }}" {% if value == year %}selected{% endif %}>{{ value|unlocalize }}</option>
                         {% endfor %}
                     </select>
                 </div>
@@ -41,12 +42,12 @@
             </form>
 
             <div class="d-flex align-items-center gap-2">
-                <a href="?year={{ prev_year }}&month={{ prev_month }}" class="btn btn-sm btn-outline-secondary"
+                <a href="?year={{ prev_year|unlocalize }}&month={{ prev_month|unlocalize }}" class="btn btn-sm btn-outline-secondary"
                    aria-label="Előző hónap">
                     <i class="bi bi-chevron-left"></i>
                 </a>
                 <span class="fw-semibold text-nowrap">{{ month_name }}</span>
-                <a href="?year={{ next_year }}&month={{ next_month }}" class="btn btn-sm btn-outline-secondary"
+                <a href="?year={{ next_year|unlocalize }}&month={{ next_month|unlocalize }}" class="btn btn-sm btn-outline-secondary"
                    aria-label="Következő hónap">
                     <i class="bi bi-chevron-right"></i>
                 </a>
@@ -101,7 +102,8 @@
             <div class="card-body">
                 <div class="chart-box">
                     <canvas id="incomeChart" data-chart-canvas aria-label="Bevételek kategóriánkénti megoszlása" role="img"></canvas>
-                    <p class="text-muted small mb-0 d-none" data-chart-fallback>
+                    <p class="text-muted small mb-0 d-none" data-chart-fallback
+                       data-empty-message="Ebben a hónapban még nincs bevétel.">
                         Ebben a hónapban nincs megjeleníthető bevétel, vagy a grafikonhoz internetkapcsolat szükséges.
                     </p>
                 </div>
@@ -116,7 +118,8 @@
             <div class="card-body">
                 <div class="chart-box">
                     <canvas id="expenseChart" data-chart-canvas aria-label="Kiadások kategóriánkénti megoszlása" role="img"></canvas>
-                    <p class="text-muted small mb-0 d-none" data-chart-fallback>
+                    <p class="text-muted small mb-0 d-none" data-chart-fallback
+                       data-empty-message="Ebben a hónapban még nincs kiadás.">
                         Ebben a hónapban nincs megjeleníthető kiadás, vagy a grafikonhoz internetkapcsolat szükséges.
                     </p>
                 </div>
@@ -132,7 +135,8 @@
     <div class="card-body">
         <div class="chart-box chart-box-lg">
             <canvas id="trendChart" data-chart-canvas aria-label="Bevételek és kiadások 12 hónapos alakulása" role="img"></canvas>
-            <p class="text-muted small mb-0 d-none" data-chart-fallback>
+            <p class="text-muted small mb-0 d-none" data-chart-fallback
+               data-empty-message="Még nincs megjeleníthető adat a trendhez.">
                 A grafikon megjelenítéséhez internetkapcsolat szükséges.
             </p>
         </div>
